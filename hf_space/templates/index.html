@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldML - Security Advisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🔒</div>
+            <div class="logo-text">
+                <h2>ShieldML</h2>
+                <p>Security Advisor</p>
+            </div>
+        </div>
+        
+        <div class="nav-menu">
+            <div class="model-selector">
+                <label>Model Type:</label>
+                <select id="modelType" onchange="updateModelType()">
+                    <option value="general">General</option>
+                    <option value="cnn">CNN</option>
+                    <option value="transformer">Transformer</option>
+                    <option value="rnn">RNN/LSTM</option>
+                    <option value="tabular">Tabular ML</option>
+                </select>
+            </div>
+            <div class="nav-item active" onclick="switchTab('chat')">
+                <span>💬</span> Chat Analysis
+            </div>
+            <div class="nav-item" onclick="switchTab('image')">
+                <span>🖼️</span> Image Spam Detection
+            </div>
+            <div class="nav-item" onclick="switchTab('dataset')">
+                <span>📊</span> Dataset Security Check
+            </div>
+            <div class="nav-item">
+                <span>📚</span> Learn Security
+            </div>
+        </div>
+        
+        <div class="user-profile">
+            <div class="user-avatar">{{ username[0].upper() }}</div>
+            <div class="user-info">
+                <h4>{{ username }}</h4>
+                <p>Security Analyst</p>
+            </div>
+            <a href="/logout" class="logout-btn" title="Logout">🚪</a>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <div class="top-bar">
+            <div class="page-title">
+                <h1>AI Security Analysis</h1>
+                <p>Get instant threat analysis and defense recommendations</p>
+            </div>
+            <div class="security-score-container">
+                <div class="score-label">Security Score</div>
+                <div class="score-meter">
+                    <div id="scoreFill" class="score-fill" style="width: 100%"></div>
+                    <span id="scoreText" class="score-text">100</span>
+                </div>
+            </div>
+            <a href="/" class="home-btn" title="Back to Home">🏠 Home</a>
+        </div>
+        
+        <div class="chat-wrapper">
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <strong>ShieldML Security Advisor</strong>
+                        <p>Hey {{ username }}! 👋 I'm your AI Security Advisor. I can help you with:</p>
+                        <ul>
+                            <li>🎯 Identify security threats in ML/DL models</li>
+                            <li>🛡️ Recommend defense mechanisms</li>
+                            <li>🖼️ Detect spam in images (upload feature)</li>
+                            <li>📊 Analyze dataset security (check for poisoning)</li>
+                            <li>📊 Analyze attack vectors and risks</li>
+                        </ul>
+                        <p><strong>Try asking:</strong> "How to protect my image classifier from adversarial attacks?"</p>
+                        <p><strong>Or check dataset:</strong> Click "Dataset Security Check" in sidebar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="input-area">
+            <div class="input-wrapper">
+                <div class="input-box">
+                    <textarea 
+                        id="userInput" 
+                        placeholder="Ask about ML security or upload an image to check for spam..."
+                        rows="3"
+                    ></textarea>
+                    <div class="input-actions">
+                        <label class="upload-btn">
+                            <span>📎</span> Upload Image
+                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                        </label>
+                        <label class="upload-btn">
+                            <span>📊</span> Analyze CSV Dataset
+                            <input type="file" id="csvUpload" accept=".csv" style="display: none;">
+                        </label>
+                        <button class="upload-btn" onclick="showDatasetForm()">
+                            <span>📊</span> Check Dataset
+                        </button>
+                        <button id="sendBtn" onclick="sendMessage()">Send 🚀</button>
+                    </div>
+                    <div id="imagePreview" class="image-preview"></div>
+                    <div id="csvPreview" class="csv-preview"></div>
+                    
+                    <!-- Dataset Check Form -->
+                    <div id="datasetForm" class="dataset-form" style="display: none;">
+                        <h4>Dataset Security Check</h4>
+                        <input type="number" id="totalSamples" placeholder="Total samples (e.g., 10000)">
+                        <input type="number" id="numClasses" placeholder="Number of classes (e.g., 10)">
+                        <input type="number" id="featureDims" placeholder="Feature dimensions (e.g., 784)">
+                        <input type="text" id="datasetType" placeholder="Dataset type (image/text/tabular)">
+                        <button onclick="checkDataset()" class="upload-btn">Analyze Dataset</button>
+                        <button onclick="hideDatasetForm()" class="upload-btn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

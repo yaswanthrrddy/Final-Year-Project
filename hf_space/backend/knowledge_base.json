@@ -1,0 +1,288 @@
+{
+  "attack_types": {
+    "adversarial_attacks": {
+      "name": "Adversarial Attacks",
+      "description": "Crafted inputs with imperceptible perturbations designed to fool ML models. Includes FGSM, PGD, C&W, DeepFool attacks.",
+      "risk_level": "high",
+      "attack_phase": "inference",
+      "scenarios": ["image classification", "object detection", "nlp models", "autonomous vehicles", "facial recognition"],
+      "keywords": ["adversarial", "perturbation", "fooling", "misclassification", "evasion", "fgsm", "pgd", "deepfool", "attack"],
+      "defenses": ["adversarial_training", "input_validation", "defensive_distillation", "ensemble_defense"],
+      "real_world_impact": "Can cause autonomous vehicles to misread stop signs, bypass facial recognition, or manipulate medical diagnosis systems."
+    },
+    "data_poisoning": {
+      "name": "Data Poisoning",
+      "description": "Malicious manipulation of training data to corrupt model behavior. Includes label flipping, backdoor injection, and feature poisoning.",
+      "risk_level": "critical",
+      "attack_phase": "training",
+      "scenarios": ["training pipeline", "federated learning", "crowdsourced data", "continuous learning", "online learning"],
+      "keywords": ["poisoning", "training data", "corrupt", "malicious data", "backdoor injection", "label flipping", "contaminated"],
+      "defenses": ["data_validation", "anomaly_detection", "secure_pipeline", "robust_aggregation"],
+      "real_world_impact": "Can cause models to learn incorrect patterns, create hidden backdoors, or systematically fail on specific inputs."
+    },
+    "model_inversion": {
+      "name": "Model Inversion & Privacy Attacks",
+      "description": "Extracting sensitive training data by querying the model. Includes membership inference and attribute inference attacks.",
+      "risk_level": "high",
+      "attack_phase": "inference",
+      "scenarios": ["facial recognition", "medical diagnosis", "privacy-sensitive applications", "healthcare", "financial models"],
+      "keywords": ["inversion", "privacy", "data extraction", "membership inference", "reconstruction", "privacy leak", "sensitive data"],
+      "defenses": ["differential_privacy", "output_perturbation", "access_control", "confidence_masking"],
+      "real_world_impact": "Can reveal whether specific individuals were in training data, reconstruct private images, or leak sensitive medical records."
+    },
+    "backdoor_attacks": {
+      "name": "Backdoor/Trojan Attacks",
+      "description": "Hidden triggers embedded in models that activate malicious behavior when specific patterns are present.",
+      "risk_level": "critical",
+      "attack_phase": "training",
+      "scenarios": ["third-party models", "model marketplaces", "transfer learning", "pre-trained models", "model-as-a-service"],
+      "keywords": ["backdoor", "trojan", "trigger", "hidden behavior", "malicious model", "neural trojan", "poisoned model"],
+      "defenses": ["model_inspection", "activation_analysis", "fine_pruning", "neural_cleanse"],
+      "real_world_impact": "Can cause models to misclassify specific inputs, bypass security systems, or execute malicious actions when triggered."
+    },
+    "model_extraction": {
+      "name": "Model Extraction/Stealing",
+      "description": "Replicating a model's functionality through repeated queries to steal intellectual property and bypass API costs.",
+      "risk_level": "high",
+      "attack_phase": "inference",
+      "scenarios": ["api-based models", "cloud ml services", "proprietary models", "commercial ai", "saas platforms"],
+      "keywords": ["extraction", "stealing", "steal", "clone", "replicate", "query attack", "querying", "repeatedly", "model theft", "copy"],
+      "defenses": ["rate_limiting", "query_monitoring", "watermarking", "access_control", "api_protection"],
+      "real_world_impact": "Can lead to intellectual property theft, revenue loss, and competitors replicating expensive models for free."
+    },
+    "physical_attacks": {
+      "name": "Physical-World Attacks",
+      "description": "Real-world manipulations using physical objects (stickers, patches) that affect model perception in the physical environment.",
+      "risk_level": "high",
+      "attack_phase": "inference",
+      "scenarios": ["autonomous vehicles", "surveillance systems", "robotics", "traffic sign recognition", "object detection"],
+      "keywords": ["physical", "real-world", "sticker", "patch", "stop sign", "traffic", "adversarial patch", "physical perturbation"],
+      "defenses": ["robust_training", "multi_sensor_fusion", "anomaly_detection", "certified_defense"],
+      "real_world_impact": "Can cause autonomous vehicles to ignore stop signs, evade surveillance cameras, or manipulate robotic systems."
+    },
+    "gradient_attacks": {
+      "name": "Gradient-Based Attacks",
+      "description": "Attacks that exploit gradient information to craft adversarial examples. Includes FGSM, PGD, and C&W attacks.",
+      "risk_level": "high",
+      "attack_phase": "inference",
+      "scenarios": ["white-box attacks", "gradient access", "model transparency"],
+      "keywords": ["gradient", "fgsm", "pgd", "carlini", "wagner", "white-box", "gradient descent"],
+      "defenses": ["gradient_masking", "adversarial_training", "defensive_distillation"],
+      "real_world_impact": "Highly effective when attacker has model access, can generate targeted misclassifications."
+    },
+    "evasion_attacks": {
+      "name": "Evasion Attacks",
+      "description": "Attacks designed to evade detection by security systems, spam filters, or malware detectors.",
+      "risk_level": "high",
+      "attack_phase": "inference",
+      "scenarios": ["spam detection", "malware detection", "intrusion detection", "fraud detection"],
+      "keywords": ["evasion", "bypass", "evade", "detection", "spam", "malware", "fraud"],
+      "defenses": ["ensemble_defense", "anomaly_detection", "robust_features"],
+      "real_world_impact": "Can allow malware to bypass antivirus, spam to reach inboxes, or fraudulent transactions to succeed."
+    },
+    "byzantine_attacks": {
+      "name": "Byzantine Attacks",
+      "description": "Malicious participants in federated/distributed learning sending corrupted updates to poison the global model.",
+      "risk_level": "critical",
+      "attack_phase": "training",
+      "scenarios": ["federated learning", "distributed training", "collaborative learning", "edge computing"],
+      "keywords": ["byzantine", "federated", "distributed", "malicious worker", "corrupted update"],
+      "defenses": ["robust_aggregation", "byzantine_resilient", "secure_aggregation"],
+      "real_world_impact": "Can corrupt federated learning models used in mobile keyboards, healthcare, or financial applications."
+    },
+    "sybil_attacks": {
+      "name": "Sybil Attacks",
+      "description": "Creating multiple fake identities to gain disproportionate influence in collaborative learning systems.",
+      "risk_level": "high",
+      "attack_phase": "training",
+      "scenarios": ["federated learning", "crowdsourcing", "peer-to-peer learning", "voting systems"],
+      "keywords": ["sybil", "fake identity", "multiple accounts", "identity fraud", "fake users"],
+      "defenses": ["identity_verification", "reputation_system", "proof_of_work"],
+      "real_world_impact": "Can manipulate crowdsourced training data, bias federated models, or game recommendation systems."
+    }
+  },
+  "defenses": {
+    "adversarial_training": {
+      "name": "Adversarial Training",
+      "description": "Training models with adversarial examples to improve robustness. Augment training data with perturbed samples.",
+      "effectiveness": "high",
+      "complexity": "medium",
+      "implementation": "Generate adversarial examples using FGSM/PGD and include in training batches with correct labels."
+    },
+    "defensive_distillation": {
+      "name": "Defensive Distillation",
+      "description": "Training a student model on soft probabilities from a teacher model to smooth decision boundaries.",
+      "effectiveness": "medium",
+      "complexity": "medium",
+      "implementation": "Train teacher model, extract soft labels at high temperature, train student model on soft labels."
+    },
+    "input_validation": {
+      "name": "Input Validation & Sanitization",
+      "description": "Detecting and filtering suspicious inputs before inference using statistical checks and anomaly detection.",
+      "effectiveness": "medium",
+      "complexity": "low",
+      "implementation": "Check input statistics, detect out-of-distribution samples, apply preprocessing filters."
+    },
+    "data_validation": {
+      "name": "Data Validation & Sanitization",
+      "description": "Rigorous validation of training data sources with integrity checks and outlier removal.",
+      "effectiveness": "high",
+      "complexity": "medium",
+      "implementation": "Use Isolation Forest, statistical tests, and data provenance tracking to detect poisoned samples."
+    },
+    "differential_privacy": {
+      "name": "Differential Privacy",
+      "description": "Adding calibrated noise to outputs/gradients to prevent information leakage while maintaining utility.",
+      "effectiveness": "high",
+      "complexity": "high",
+      "implementation": "Apply DP-SGD during training, add Laplace/Gaussian noise to outputs, track privacy budget (epsilon)."
+    },
+    "model_inspection": {
+      "name": "Model Inspection & Verification",
+      "description": "Analyzing model weights, activations, and behavior for anomalies indicating backdoors or trojans.",
+      "effectiveness": "medium",
+      "complexity": "high",
+      "implementation": "Use Neural Cleanse, activation clustering, or weight analysis to detect suspicious patterns."
+    },
+    "rate_limiting": {
+      "name": "Rate Limiting & Query Monitoring",
+      "description": "Restricting API access frequency and monitoring for suspicious query patterns indicating extraction attempts.",
+      "effectiveness": "high",
+      "complexity": "low",
+      "implementation": "Implement per-user query limits, detect repeated similar queries, use CAPTCHA for suspicious behavior."
+    },
+    "robust_training": {
+      "name": "Robust Training Techniques",
+      "description": "Training with augmented data, diverse scenarios, and robust loss functions to improve generalization.",
+      "effectiveness": "high",
+      "complexity": "medium",
+      "implementation": "Use data augmentation, mixup, cutout, and robust loss functions like Huber loss."
+    },
+    "access_control": {
+      "name": "Access Control & Monitoring",
+      "description": "Implementing strict authentication, authorization, and comprehensive audit logging.",
+      "effectiveness": "medium",
+      "complexity": "low",
+      "implementation": "Use OAuth/JWT tokens, role-based access control, log all API calls with timestamps."
+    },
+    "anomaly_detection": {
+      "name": "Anomaly Detection",
+      "description": "Real-time monitoring for unusual patterns in inputs, outputs, or model behavior.",
+      "effectiveness": "medium",
+      "complexity": "medium",
+      "implementation": "Use Isolation Forest, One-Class SVM, or autoencoders to detect out-of-distribution samples."
+    },
+    "secure_pipeline": {
+      "name": "Secure Data Pipeline",
+      "description": "End-to-end encryption and integrity verification for data flow from collection to training.",
+      "effectiveness": "high",
+      "complexity": "medium",
+      "implementation": "Use TLS for data transfer, cryptographic hashing for integrity, secure enclaves for processing."
+    },
+    "output_perturbation": {
+      "name": "Output Perturbation",
+      "description": "Adding controlled noise to model outputs to prevent information leakage.",
+      "effectiveness": "medium",
+      "complexity": "low",
+      "implementation": "Add Gaussian noise to confidence scores, round probabilities, or return top-k predictions only."
+    },
+    "activation_analysis": {
+      "name": "Activation Analysis",
+      "description": "Monitoring internal layer activations for backdoor detection and trigger identification.",
+      "effectiveness": "medium",
+      "complexity": "high",
+      "implementation": "Cluster activations, detect outliers, use activation maximization to find triggers."
+    },
+    "fine_pruning": {
+      "name": "Fine Pruning",
+      "description": "Removing neurons with suspicious activation patterns to eliminate backdoors.",
+      "effectiveness": "medium",
+      "complexity": "medium",
+      "implementation": "Identify neurons with abnormal activations, prune them, fine-tune model on clean data."
+    },
+    "watermarking": {
+      "name": "Model Watermarking",
+      "description": "Embedding unique signatures in models to detect theft and prove ownership.",
+      "effectiveness": "medium",
+      "complexity": "medium",
+      "implementation": "Embed trigger-output pairs, use backdoor-based watermarks, or parameter-based signatures."
+    },
+    "multi_sensor_fusion": {
+      "name": "Multi-Sensor Fusion",
+      "description": "Combining multiple data sources (camera, lidar, radar) for robust decision-making.",
+      "effectiveness": "high",
+      "complexity": "high",
+      "implementation": "Use sensor fusion algorithms, cross-validate predictions, detect inconsistencies across sensors."
+    },
+    "ensemble_defense": {
+      "name": "Ensemble Defense",
+      "description": "Using multiple models with different architectures to make robust predictions.",
+      "effectiveness": "high",
+      "complexity": "medium",
+      "implementation": "Train diverse models, use majority voting or weighted averaging, detect prediction disagreements."
+    },
+    "gradient_masking": {
+      "name": "Gradient Masking",
+      "description": "Obfuscating gradients to prevent gradient-based attacks (use with caution - can be bypassed).",
+      "effectiveness": "low",
+      "complexity": "medium",
+      "implementation": "Use non-differentiable operations, add stochasticity, but combine with other defenses."
+    },
+    "robust_aggregation": {
+      "name": "Robust Aggregation",
+      "description": "Byzantine-resilient aggregation methods for federated learning.",
+      "effectiveness": "high",
+      "complexity": "high",
+      "implementation": "Use Krum, trimmed mean, median aggregation, or coordinate-wise median for federated updates."
+    },
+    "neural_cleanse": {
+      "name": "Neural Cleanse",
+      "description": "Detecting and removing backdoor triggers through reverse engineering.",
+      "effectiveness": "high",
+      "complexity": "high",
+      "implementation": "Optimize for minimal perturbations that cause misclassification, detect outlier triggers."
+    },
+    "certified_defense": {
+      "name": "Certified Defenses",
+      "description": "Provable robustness guarantees against adversarial perturbations.",
+      "effectiveness": "high",
+      "complexity": "high",
+      "implementation": "Use randomized smoothing, interval bound propagation, or abstract interpretation."
+    },
+    "confidence_masking": {
+      "name": "Confidence Masking",
+      "description": "Hiding confidence scores to prevent membership inference attacks.",
+      "effectiveness": "medium",
+      "complexity": "low",
+      "implementation": "Return only predicted class, threshold confidence scores, or add noise to probabilities."
+    },
+    "api_protection": {
+      "name": "API Protection",
+      "description": "Comprehensive API security including authentication, rate limiting, and monitoring.",
+      "effectiveness": "high",
+      "complexity": "medium",
+      "implementation": "Use API keys, implement request throttling, log queries, detect extraction patterns."
+    },
+    "identity_verification": {
+      "name": "Identity Verification",
+      "description": "Strong authentication to prevent Sybil attacks in collaborative systems.",
+      "effectiveness": "high",
+      "complexity": "medium",
+      "implementation": "Use multi-factor authentication, device fingerprinting, or proof-of-identity mechanisms."
+    },
+    "reputation_system": {
+      "name": "Reputation System",
+      "description": "Track participant behavior and weight contributions by reputation scores.",
+      "effectiveness": "medium",
+      "complexity": "medium",
+      "implementation": "Assign reputation scores, penalize suspicious behavior, weight aggregation by reputation."
+    }
+  },
+  "model_types": {
+    "cnn": ["image classification", "object detection", "computer vision"],
+    "rnn": ["text generation", "sentiment analysis", "time series"],
+    "transformer": ["nlp", "language model", "translation", "chatbot"],
+    "gan": ["image generation", "deepfake", "synthetic data"],
+    "reinforcement": ["game playing", "robotics", "autonomous systems"]
+  }
+}

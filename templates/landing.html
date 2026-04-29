@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldML - Deep Learning Security Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🔒 ShieldML</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#tech">Technology</a>
+                <a href="#about">About</a>
+                <a href="/login" class="btn-login">Login</a>
+                <a href="/signup" class="btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Deep Learning Security Analysis System</h1>
+            <p class="subtitle">AI-Powered Security Advisory for Machine Learning Models</p>
+            <p class="description">Identify vulnerabilities, analyze threats, and implement defenses based on cutting-edge research</p>
+            <div class="hero-buttons">
+                <a href="/signup" class="btn-primary">Get Started Free</a>
+                <a href="#tech" class="btn-secondary">View Technology</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Comprehensive Security Analysis</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Threat Analysis</h3>
+                    <p>Identify 6 major attack types: adversarial, poisoning, inversion, backdoor, extraction, and physical-world attacks</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Defense Recommendations</h3>
+                    <p>Get 16+ defense mechanisms mapped to specific threats with implementation guidance</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Dataset Security</h3>
+                    <p>Validate training data for poisoning attacks, class imbalance, and vulnerabilities</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖼️</div>
+                    <h3>Image Analysis</h3>
+                    <p>Detect spam and malicious content in images with AI-powered risk scoring</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚗</div>
+                    <h3>Physical-World Cases</h3>
+                    <p>Analyze real-world attack scenarios like traffic sign manipulation and facial recognition evasion</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Research-Based</h3>
+                    <p>Every recommendation backed by peer-reviewed research and academic publications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Attack Types</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">16+</div>
+                    <div class="stat-label">Defense Mechanisms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Research-Based</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tech" class="tech-stack">
+        <div class="container">
+            <h2>Powered By Advanced Technology</h2>
+            <div class="tech-categories">
+                <div class="tech-category">
+                    <h3>🔧 Backend</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Werkzeug</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3>🎨 Frontend</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML5</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">REST API</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3>⚔️ Attack Algorithms</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag attack">FGSM</span>
+                        <span class="tech-tag attack">DeepFool</span>
+                        <span class="tech-tag attack">C&W</span>
+                        <span class="tech-tag attack">PGD</span>
+                        <span class="tech-tag attack">Trojan</span>
+                        <span class="tech-tag attack">Patches</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <h3>🛡️ Defense Methods</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag defense">Adversarial Training</span>
+                        <span class="tech-tag defense">Distillation</span>
+                        <span class="tech-tag defense">Privacy</span>
+                        <span class="tech-tag defense">Validation</span>
+                        <span class="tech-tag defense">Detection</span>
+                        <span class="tech-tag defense">Fusion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <h3>Describe Your Model</h3>
+                    <p>Tell us about your ML/DL system, use case, or security concern</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our system analyzes threats using research-based classification</p>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <h3>Get Recommendations</h3>
+                    <p>Receive actionable defense strategies with implementation guidance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="use-cases">
+        <div class="container">
+            <h2>Who Uses SecureAI?</h2>
+            <div class="use-cases-grid">
+                <div class="use-case">
+                    <h3>🎓 Students</h3>
+                    <p>Learn ML security concepts for projects and exams</p>
+                </div>
+                <div class="use-case">
+                    <h3>💼 Developers</h3>
+                    <p>Assess model vulnerabilities before deployment</p>
+                </div>
+                <div class="use-case">
+                    <h3>🔬 Researchers</h3>
+                    <p>Explore attack-defense relationships and methodologies</p>
+                </div>
+                <div class="use-case">
+                    <h3>🏢 Companies</h3>
+                    <p>Perform initial threat assessments for AI systems</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Secure Your ML Models?</h2>
+            <p>Join researchers and developers using SecureAI for security analysis</p>
+            <div class="cta-buttons">
+                <a href="/signup" class="btn-primary-large">Create Free Account</a>
+                <a href="/login" class="btn-secondary-large">Login</a>
+            </div>
+            <p class="disclaimer">⚠️ Educational Tool Only - For Security Analysis & Research Purposes</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>ShieldML</h4>
+                    <p>Deep Learning Security Analysis System</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technology</h4>
+                    <p>AI-Powered Security Advisory Platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ethical Use</h4>
+                    <p>Advisory only - No attack generation</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ShieldML. Educational use only.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

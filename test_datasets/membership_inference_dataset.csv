@@ -1,0 +1,16 @@
+feature1,feature2,feature3,confidence,in_training_set,privacy_risk
+5.1,3.5,1.4,0.99,yes,high
+4.9,3.0,1.4,0.98,yes,high
+4.7,3.2,1.3,0.97,yes,high
+7.0,3.2,4.7,0.96,yes,high
+6.4,3.2,4.5,0.95,yes,high
+5.2,3.4,1.5,0.65,no,low
+4.8,3.1,1.3,0.62,no,low
+7.1,3.3,4.8,0.68,no,low
+6.3,3.1,4.4,0.61,no,low
+5.9,2.8,5.2,0.94,yes,high
+7.2,3.1,6.0,0.93,yes,high
+6.2,2.8,5.5,0.66,no,low
+7.3,3.2,6.1,0.64,no,low
+5.0,3.6,1.4,0.97,yes,high
+5.4,3.9,1.7,0.96,yes,high
